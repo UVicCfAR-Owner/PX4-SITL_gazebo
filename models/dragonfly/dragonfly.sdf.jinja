@@ -475,14 +475,14 @@
         <!-- Combined Wing Effect, Horizontal Surfaces -->
     <plugin name="main_wing_lifting" filename="libLiftDragPlugin.so">
       <a0>0.0</a0>
-      <cda0>0.2</cda0>
+      <cda0>0.1</cda0>
       
-      <cla>4.87</cla>            <!-- Eli's Data is 0.0926 per deg, now using flight data-->
-      <cda>5.16</cda>           <!-- Eli's Data is 0.0023  per deg, now using flight data -->
+      <cla>5.08</cla>            <!-- Eli's Data is 0.0926 per deg, now using flight data-->
+      <cda>2.34</cda>           <!-- Eli's Data is 0.0023  per deg, now using flight data -->
       
-      <alpha_stall>0.262</alpha_stall> <!-- 15 degrees in radians -->
-      <cla_stall>1.43</cla_stall> <!-- Flight Data Lift Slope Loss -->
-      <cda_stall>2.30</cda_stall> <!-- Flight Data Drag Increase-->
+      <alpha_stall>0.384</alpha_stall> <!-- 22 degrees in radians -->
+      <cla_stall>-1.11</cla_stall> <!-- Flight Data Lift Slope Loss -->
+      <cda_stall>9.87</cda_stall> <!-- Flight Data Drag Increase-->
       
       <cp>0 0 -0.010</cp>
       <area>0.0271</area> <!-- Total Combined Effective Area, accounting for dihedral (cos^2) and shadowing-->
@@ -497,14 +497,14 @@
         <!-- Combined Wing Effect, Vertical Surfaces-->
     <plugin name="main_wing_directional" filename="libLiftDragPlugin.so">
       <a0>0.0</a0>
-      <cda0>0.2</cda0>
+      <cda0>0.1</cda0>
       
-      <cla>4.87</cla>            <!-- Eli's Data is 0.0926 per deg, now using flight data-->
-      <cda>5.16</cda>           <!-- Eli's Data is 0.0023  per deg, now using flight data -->
+      <cla>5.08</cla>            <!-- Eli's Data is 0.0926 per deg, now using flight data-->
+      <cda>2.34</cda>           <!-- Eli's Data is 0.0023  per deg, now using flight data -->
       
-      <alpha_stall>0.262</alpha_stall> <!-- 15 degrees in radians -->
-      <cla_stall>1.43</cla_stall> <!-- Flight Data Lift Slope Loss -->
-      <cda_stall>2.30</cda_stall> <!-- Flight Data Drag Increase-->
+      <alpha_stall>0.384</alpha_stall> <!-- 22 degrees in radians -->
+      <cla_stall>-1.11</cla_stall> <!-- Flight Data Lift Slope Loss -->
+      <cda_stall>9.87</cda_stall> <!-- Flight Data Drag Increase-->
       
       <cp>0 0 -0.010</cp>
       <area>0.0271</area> <!-- Total Combined Effective Area, accounting for dihedral (cos^2) and shadowing-->
