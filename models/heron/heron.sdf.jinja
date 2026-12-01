@@ -27,7 +27,7 @@
       <visual name="fuselage">
         <pose>0 0 0 0 0 0</pose>
         <geometry>
-          <box><size>0.6 0.22 0.10</size></box>
+          <box><size>0.3 0.22 0.10</size></box>
         </geometry>
         <material>
           <ambient>0.3 0.3 0.30 1</ambient>
@@ -53,9 +53,9 @@
       </visual>
       
       <visual name="front_right_arm_2">
-        <pose>0.1 -0.7 0 0 0 -1.571</pose>
+        <pose>0.1 -0.38 0 0 0 -1.571</pose>
         <geometry>
-          <box><size>1.309 0.035 0.035</size></box>
+          <box><size>0.65 0.035 0.035</size></box>
         </geometry>
         <material>
           <ambient>0.6 0.6 0.6 1</ambient>
@@ -84,9 +84,9 @@
         </material>
       </visual>
       <visual name="front_left_arm_2">
-        <pose>0.1 0.7 0 0 0 1.571</pose>
+        <pose>0.1 0.38 0 0 0 1.571</pose>
         <geometry>
-          <box><size>1.309 0.035 0.035</size></box>
+          <box><size>0.65 0.035 0.035</size></box>
         </geometry>
         <material>
           <ambient>0.6 0.6 0.6 1</ambient>
@@ -104,9 +104,9 @@
 
       <!-- Rear arm -->
       <visual name="rear_arm">
-        <pose>-0.5 0 0 0 0 0</pose>
+        <pose>-0.255 0 0 0 0 0</pose>
         <geometry>
-          <box><size>1.0 0.04 0.035</size></box>
+          <box><size>0.5 0.04 0.035</size></box>
         </geometry>
         <material>
           <ambient>0.6 0.6 0.6 1</ambient>
@@ -176,8 +176,8 @@
         <limit>
           <lower>0.0</lower>
           <upper>1.571</upper>
-          <effort>10</effort>
-          <velocity>0.5</velocity>
+          <effort>2.0</effort>
+          <velocity>1.0</velocity>
         </limit>
         <dynamics>
           <friction>0.5</friction>
@@ -251,8 +251,8 @@
         <limit>
           <lower>0.0</lower>
           <upper>1.571</upper>
-          <effort>10</effort>
-          <velocity>0.5</velocity>
+          <effort>2.0</effort>
+          <velocity>1.0</velocity>
         </limit>
         <dynamics>
           <friction>0.5</friction>
@@ -356,7 +356,7 @@
 
     <include>
       <uri>model://airspeed</uri>
-      <pose>0.32 0 0 0 0 0</pose>
+      <pose>0.15 0 0 0 0 0</pose>
       <name>airspeed</name>
     </include>  
     <joint name='airspeed_joint' type='fixed'>
@@ -382,15 +382,15 @@
       <turningDirection>cw</turningDirection>          
       <timeConstantUp>0.0804</timeConstantUp>
       <timeConstantDown>0.0626</timeConstantDown>      
-      <maxRotVelocity>132</maxRotVelocity>     
-      <motorConstant>0.009</motorConstant>      
+      <maxRotVelocity>800</maxRotVelocity>     
+      <motorConstant>0.00025</motorConstant>      
       <momentConstant>0.03</momentConstant>               
       <commandSubTopic>/gazebo/command/motor_speed</commandSubTopic>
       <motorNumber>0</motorNumber>     
       <rotorDragCoefficient>0.000106428</rotorDragCoefficient>
       <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
       <motorSpeedPubTopic>/motor_speed/0</motorSpeedPubTopic>
-      <rotorVelocitySlowdownSim>5</rotorVelocitySlowdownSim>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
     </plugin>
   
     <plugin name='front_left_motor_model' filename='libgazebo_motor_model.so'>
@@ -400,15 +400,15 @@
       <turningDirection>ccw</turningDirection>          
       <timeConstantUp>0.0804</timeConstantUp>
       <timeConstantDown>0.0626</timeConstantDown>      
-      <maxRotVelocity>132</maxRotVelocity>     
-      <motorConstant>0.009</motorConstant>      
+      <maxRotVelocity>800</maxRotVelocity>     
+      <motorConstant>0.00025</motorConstant>      
       <momentConstant>0.03</momentConstant>                
       <commandSubTopic>/gazebo/command/motor_speed</commandSubTopic>
       <motorNumber>1</motorNumber>
       <rotorDragCoefficient>0.000106428</rotorDragCoefficient>
       <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
       <motorSpeedPubTopic>/motor_speed/1</motorSpeedPubTopic>
-      <rotorVelocitySlowdownSim>5</rotorVelocitySlowdownSim>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
     </plugin>
 	
     <plugin name='rear_motor_model' filename='libgazebo_motor_model.so'>
@@ -418,15 +418,15 @@
       <turningDirection>ccw</turningDirection>          
       <timeConstantUp>0.0804</timeConstantUp>
       <timeConstantDown>0.0626</timeConstantDown>      
-      <maxRotVelocity>115</maxRotVelocity>     
-      <motorConstant>0.01</motorConstant>      
+      <maxRotVelocity>690</maxRotVelocity>     
+      <motorConstant>0.000275</motorConstant>      
       <momentConstant>0.03</momentConstant>                 
       <commandSubTopic>/gazebo/command/motor_speed</commandSubTopic>
       <motorNumber>2</motorNumber>
       <rotorDragCoefficient>0.000106428</rotorDragCoefficient>
       <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
       <motorSpeedPubTopic>/motor_speed/2</motorSpeedPubTopic>
-      <rotorVelocitySlowdownSim>5</rotorVelocitySlowdownSim>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
     </plugin>
 
     <!-- Comms -->
@@ -474,7 +474,7 @@
         <channel name="rotor0">
           <input_index>0</input_index>
           <input_offset>0</input_offset>
-          <input_scaling>135</input_scaling>
+          <input_scaling>800</input_scaling>
           <zero_position_disarmed>0</zero_position_disarmed>
           <zero_position_armed>0</zero_position_armed>
           <joint_control_type>velocity</joint_control_type>
@@ -483,7 +483,7 @@
         <channel name="rotor1">
           <input_index>1</input_index>
           <input_offset>0</input_offset>
-          <input_scaling>135</input_scaling>
+          <input_scaling>800</input_scaling>
           <zero_position_disarmed>0</zero_position_disarmed>
           <zero_position_armed>0</zero_position_armed>
           <joint_control_type>velocity</joint_control_type>
@@ -492,7 +492,7 @@
         <channel name="rotor2">
           <input_index>2</input_index>
           <input_offset>0</input_offset>
-          <input_scaling>115</input_scaling>
+          <input_scaling>690</input_scaling>
           <zero_position_disarmed>0</zero_position_disarmed>
           <zero_position_armed>0</zero_position_armed>
           <joint_control_type>velocity</joint_control_type>
@@ -514,8 +514,8 @@
             <d>0.5</d>
             <iMax>1.0</iMax>
             <iMin>-1.0</iMin>
-            <cmdMax>10</cmdMax>
-            <cmdMin>-10</cmdMin>
+            <cmdMax>2.0</cmdMax>
+            <cmdMin>-2.0</cmdMin>
             <errMax>1.0</errMax>
           </joint_control_pid>
         </channel>
@@ -535,8 +535,8 @@
             <d>0.5</d>
             <iMax>1.0</iMax>
             <iMin>-1.0</iMin>
-            <cmdMax>10</cmdMax>
-            <cmdMin>-10</cmdMin>
+            <cmdMax>2.0</cmdMax>
+            <cmdMin>-2.0</cmdMin>
             <errMax>1.0</errMax>
           </joint_control_pid>
         </channel>
