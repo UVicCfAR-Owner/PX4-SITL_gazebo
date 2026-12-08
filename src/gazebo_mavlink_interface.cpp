@@ -217,6 +217,10 @@ void GazeboMavlinkInterface::Load(physics::ModelPtr _model, sdf::ElementPtr _sdf
   joints_.resize(n_out_max);
   pids_.resize(n_out_max);
   joint_max_errors_.resize(n_out_max);
+  // For custom limited_target
+  limited_target_.resize(n_out_max);
+  limited_target_.setZero();
+
   for (int i = 0; i < n_out_max; ++i)
   {
     pids_[i].Init(0, 0, 0, 0, 0, 0, 0);
@@ -1205,6 +1209,23 @@ void GazeboMavlinkInterface::handle_control(double _dt)
       }
       else if (joint_control_type_[i] == "position")
       {
+      	// Extra code added for testing
+		// Limit tilt joint angular rate by clamping change of target
+		if (i == 3 || i == 4)
+		{
+			//const double max_tilt_rate = 0.5; // rad/s
+			double max_tilt_rate = joints_[i]->GetVelocityLimit(0);
+			const double max_step = max_tilt_rate * _dt;
+
+			target = limited_target_[i] +
+				std::clamp(
+				    target - limited_target_[i],
+				    -max_step,
+				    max_step
+				);
+
+			limited_target_[i] = target;
+		}
 
 #if GAZEBO_MAJOR_VERSION >= 9
         double current = joints_[i]->Position(0);
