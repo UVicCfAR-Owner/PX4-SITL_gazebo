@@ -12,7 +12,7 @@
     <link name="base_link">
       <pose>0 0 0 0 0 0</pose>
       <inertial>
-        <mass>22</mass>
+        <mass>25</mass>
         <inertia>
           <ixx>1.5</ixx>
           <ixy>0</ixy>
@@ -25,7 +25,7 @@
 
       <!-- Central fuselage -->
       <visual name="fuselage">
-        <pose>0 0 0 0 0 0</pose>
+        <pose>0.2 0 0 0 0 0</pose>
         <geometry>
           <box><size>0.3 0.22 0.10</size></box>
         </geometry>
@@ -42,7 +42,7 @@
 
       <!-- Front-right arm -->
       <visual name="front_right_arm">
-        <pose>0.05 -0.38 0 0 0 -1.4056</pose>
+        <pose>0.25 -0.38 0 0 0 -1.4056</pose>
         <geometry>
           <box><size>0.665 0.035 0.035</size></box>
         </geometry>
@@ -53,7 +53,7 @@
       </visual>
       
       <visual name="front_right_arm_2">
-        <pose>0.1 -0.38 0 0 0 -1.571</pose>
+        <pose>0.3 -0.38 0 0 0 -1.571</pose>
         <geometry>
           <box><size>0.65 0.035 0.035</size></box>
         </geometry>
@@ -63,7 +63,7 @@
         </material>
       </visual>
       <collision name="right_arm_collision">
-        <pose>0.1 -0.7 0 0 0 -1.571</pose>
+        <pose>0.3 -0.7 0 0 0 -1.571</pose>
         <geometry>
           <box>
           	<size>1.309 0.035 0.035</size>
@@ -71,10 +71,9 @@
         </geometry>
       </collision>
 
-
       <!-- Front-left arm -->
       <visual name="front_left_arm">
-        <pose>0.05 0.38 0 0 0 1.4056</pose>
+        <pose>0.25 0.38 0 0 0 1.4056</pose>
         <geometry>
           <box><size>0.665 0.035 0.035</size></box>
         </geometry>
@@ -84,7 +83,7 @@
         </material>
       </visual>
       <visual name="front_left_arm_2">
-        <pose>0.1 0.38 0 0 0 1.571</pose>
+        <pose>0.3 0.38 0 0 0 1.571</pose>
         <geometry>
           <box><size>0.65 0.035 0.035</size></box>
         </geometry>
@@ -94,7 +93,7 @@
         </material>
       </visual>
       <collision name="left_arm_collision">
-        <pose>0.1 0.7 0 0 0 1.571</pose>
+        <pose>0.3 0.7 0 0 0 1.571</pose>
         <geometry>
           <box>
           	<size>1.309 0.035 0.035</size>
@@ -104,21 +103,49 @@
 
       <!-- Rear arm -->
       <visual name="rear_arm">
-        <pose>-0.255 0 0 0 0 0</pose>
+        <pose>-0.4 0 0 0 0 0</pose>
         <geometry>
-          <box><size>0.5 0.04 0.035</size></box>
+          <box><size>1.2 0.04 0.035</size></box>
         </geometry>
         <material>
           <ambient>0.6 0.6 0.6 1</ambient>
           <diffuse>0.6 0.6 0.6 1</diffuse>
         </material>
       </visual>
+      
+ 	  <visual name="CG_viz">
+		<geometry>
+		  <cylinder>
+		    <radius>0.05</radius>
+		    <length>0.05</length>
+		  </cylinder>
+		</geometry>
+		<material>
+		  <ambient>0.2 0.65 0.65 1</ambient>
+		  <diffuse>0.2 0.65 0.65 1</diffuse>
+		</material>
+	  </visual>
+	  
+   	  <visual name="rear_motor_can">
+   	   <pose>-1 0 0 0 0 0</pose>
+		<geometry>
+		  <cylinder>
+		    <radius>0.065</radius>
+		    <length>0.06</length>
+		  </cylinder>
+		</geometry>
+		<material>
+		  <ambient>0.2 0.65 0.25 1</ambient>
+		  <diffuse>0.2 0.65 0.25 1</diffuse>
+		</material>
+	  </visual>
+      
     </link>
     
 	<collision name="rear_arm_collision">
-        <pose>-0.5 0 0 0 0 0</pose>
+        <pose>-0.4 0 0 0 0 0</pose>
         <geometry>
-          <box><size>1.0 0.04 0.035</size></box>
+          <box><size>1.2 0.04 0.035</size></box>
 		</geometry>
 	</collision>
 
@@ -126,7 +153,7 @@
     <!-- Front-right tilt assembly                         -->
     <!-- ================================================= -->
     <link name="rotor_0_mount">
-      <pose>0.1 -0.65 0 0 0 0</pose>
+      <pose>0.3 -0.65 0 0 0 0</pose>
       <inertial>
         <mass>0.14</mass>
         <inertia>
@@ -135,7 +162,7 @@
         </inertia>
       </inertial>
       <visual name="motor_can">
-        <geometry><cylinder><radius>0.065</radius><length>0.10</length></cylinder></geometry>
+        <geometry><cylinder><radius>0.065</radius><length>0.06</length></cylinder></geometry>
         <material>
           <ambient>0.8 0.25 0.12 1</ambient>
           <diffuse>0.8 0.25 0.12 1</diffuse>
@@ -144,7 +171,7 @@
     </link>
 
     <link name="rotor_0">
-      <pose>0.1 -0.65 0.065 0 0 0</pose>
+      <pose>0.3 -0.65 0.04 0 0 0</pose>
       <inertial>
         <mass>0.01</mass>
         <inertia>
@@ -202,7 +229,7 @@
     <!-- Front-left tilt assembly                          -->
     <!-- ================================================= -->
     <link name="rotor_1_mount">
-      <pose>0.1 0.65 0 0 0 0</pose>
+      <pose>0.3 0.65 0 0 0 0</pose>
       <inertial>
         <mass>0.14</mass>
         <inertia>
@@ -211,7 +238,7 @@
         </inertia>
       </inertial>
       <visual name="motor_can">
-        <geometry><cylinder><radius>0.065</radius><length>0.10</length></cylinder></geometry>
+        <geometry><cylinder><radius>0.065</radius><length>0.06</length></cylinder></geometry>
         <material>
           <ambient>0.12 0.35 0.85 1</ambient>
           <diffuse>0.12 0.35 0.85 1</diffuse>
@@ -220,7 +247,7 @@
     </link>
 
     <link name="rotor_1">
-      <pose>0.1 0.65 0.065 0 0 0</pose>
+      <pose>0.3 0.65 0.04 0 0 0</pose>
       <inertial>
         <mass>0.01</mass>
         <inertia>
@@ -276,29 +303,8 @@
     <!-- ================================================= -->
     <!-- Rear fixed assembly                               -->
     <!-- ================================================= -->
-    <link name="rotor_2_mount">
-      <pose>-0.50 0 0 0 0 0</pose>
-      <inertial>
-        <mass>0.14</mass>
-        <inertia>
-          <ixx>0.001</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.001</iyy><iyz>0</iyz><izz>0.001</izz>
-        </inertia>
-      </inertial>
-      <visual name="motor_can">
-        <geometry><cylinder><radius>0.065</radius><length>0.10</length></cylinder></geometry>
-        <material>
-          <ambient>0.2 0.65 0.25 1</ambient>
-          <diffuse>0.2 0.65 0.25 1</diffuse>
-        </material>
-      </visual>
-      <collision name="motor_collision">
-        <geometry><cylinder><radius>0.065</radius><length>0.10</length></cylinder></geometry>
-      </collision>
-    </link>
-    
     <link name="rotor_2">
-      <pose>-0.50 0 0.065 0 0 0</pose>
+      <pose>-1 0 0.04 0 0 0</pose>
       <inertial>
         <mass>0.01</mass>
         <inertia>
@@ -321,13 +327,8 @@
       </visual>
     </link>
     
-    <joint name="rotor_2_mount_joint" type="fixed">
-      <parent>base_link</parent>
-      <child>rotor_2_mount</child>
-    </joint>
-    
     <joint name="rotor_2_joint" type="revolute">
-      <parent>rotor_2_mount</parent>
+      <parent>base_link</parent>
       <child>rotor_2</child>
       <axis>
         <xyz>0 0 1</xyz>
@@ -356,7 +357,7 @@
 
     <include>
       <uri>model://airspeed</uri>
-      <pose>0.15 0 0 0 0 0</pose>
+      <pose>0.4 0 0 0 0 0</pose>
       <name>airspeed</name>
     </include>  
     <joint name='airspeed_joint' type='fixed'>
@@ -382,8 +383,8 @@
       <turningDirection>cw</turningDirection>          
       <timeConstantUp>0.0804</timeConstantUp>
       <timeConstantDown>0.0626</timeConstantDown>      
-      <maxRotVelocity>800</maxRotVelocity>     
-      <motorConstant>0.00025</motorConstant>      
+      <maxRotVelocity>780</maxRotVelocity>     
+      <motorConstant>0.00027</motorConstant>      
       <momentConstant>0.03</momentConstant>               
       <commandSubTopic>/gazebo/command/motor_speed</commandSubTopic>
       <motorNumber>0</motorNumber>     
@@ -400,8 +401,8 @@
       <turningDirection>ccw</turningDirection>          
       <timeConstantUp>0.0804</timeConstantUp>
       <timeConstantDown>0.0626</timeConstantDown>      
-      <maxRotVelocity>800</maxRotVelocity>     
-      <motorConstant>0.00025</motorConstant>      
+      <maxRotVelocity>780</maxRotVelocity>     
+      <motorConstant>0.00027</motorConstant>      
       <momentConstant>0.03</momentConstant>                
       <commandSubTopic>/gazebo/command/motor_speed</commandSubTopic>
       <motorNumber>1</motorNumber>
@@ -418,8 +419,8 @@
       <turningDirection>ccw</turningDirection>          
       <timeConstantUp>0.0804</timeConstantUp>
       <timeConstantDown>0.0626</timeConstantDown>      
-      <maxRotVelocity>690</maxRotVelocity>     
-      <motorConstant>0.000275</motorConstant>      
+      <maxRotVelocity>740</maxRotVelocity>     
+      <motorConstant>0.00023</motorConstant>      
       <momentConstant>0.03</momentConstant>                 
       <commandSubTopic>/gazebo/command/motor_speed</commandSubTopic>
       <motorNumber>2</motorNumber>
